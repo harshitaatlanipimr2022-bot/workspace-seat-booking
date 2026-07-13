@@ -1,4 +1,5 @@
 import "../styles/Dashboard.css";
+import BookingSummary from "../components/BookingSummary";
 
 function Dashboard() {
   return (
@@ -54,11 +55,14 @@ function Dashboard() {
       </div>
 
       <div className="your-bookings">
-        <h2>Your Bookings</h2>
-        <p>No bookings yet.</p>
-      </div>
-    </div>
-  );
+  <h2>Your Bookings</h2>
+  <p>No bookings yet.</p>
+</div>
+
+<BookingSummary />
+
+</div>
+);
 }
 
 export default Dashboard;
