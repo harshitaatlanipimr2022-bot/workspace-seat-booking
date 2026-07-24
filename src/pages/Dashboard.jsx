@@ -1,3 +1,4 @@
+import { getEmployee } from "../api/employeeApi";
 import { saveBooking, getBookings } from "../api/bookingApi";
 import BookingConfirmation from "./BookingConfirmation";
 import { useState, useEffect } from "react";
@@ -8,16 +9,29 @@ function Dashboard() {
   const [selectedTime, setSelectedTime] = useState("");
   const [selectedSeats, setSelectedSeats] = useState([]);
   const [bookings, setBookings] = useState([]);
+  const [employee, setEmployee] = useState(null);
 
-  useEffect(() => {
-  async function loadBookings() {
-    const data = await getBookings();
-    setBookings(data);
+ useEffect(() => {
+  async function loadData() {
+    try {
+      const data = await getBookings();
+      setBookings(data);
+
+      console.log("Bookings:", data);
+
+      const employeeData = await getEmployee();
+setEmployee(employeeData);
+
+console.log("Employee:", employeeData);
+
+      
+    } catch (error) {
+      console.error("Error:", error);
+    }
   }
 
-  loadBookings();
+  loadData();
 }, []);
-  
 
   const [bookingConfirmed, setBookingConfirmed] = useState(false);
 
@@ -26,6 +40,14 @@ const [employeeId, setEmployeeId] = useState("");
 const [department, setDepartment] = useState("");
 const [email, setEmail] = useState("");
 
+useEffect(() => {
+  if (employee) {
+    setEmployeeName("Harshita Atlani");
+    setEmployeeId("EMP1024");
+    setDepartment("Engineering");
+    setEmail("harshita.atlani@company.com");
+  }
+}, [employee]);
   const seats = ["A1", "A2", "A3", "A4", "B1", "B2", "B3", "B4"];
 
   async function handleConfirmBooking() {
@@ -137,17 +159,17 @@ localStorage.setItem(
       <div className="dashboard-cards">
         <div className="dashboard-card">
           <h3>Total Seats</h3>
-          <p>8</p>
+          <p>{seats.length}</p>
         </div>
 
         <div className="dashboard-card">
           <h3>Available Seats</h3>
-          <p>{8 - selectedSeats.length}</p>
+          <p>{seats.length - bookings.length}</p>
         </div>
 
         <div className="dashboard-card">
           <h3>Selected Seats</h3>
-          <p>{selectedSeats.length}</p>
+          <p>{bookings.length}</p>
         </div>
       </div>
 
